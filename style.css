@@ -1,0 +1,348 @@
+/* --- VARIABLES DE COULEUR (Thème "Deep Space") --- */
+:root {
+    --bg-dark-primary: #0F0C1D;
+    --bg-dark-secondary: #2C2143;
+    --bg-glass: rgba(44, 33, 67, 0.7);
+    --text-primary: #F0F0F5;
+    --text-secondary: #B0A8C0;
+    --border-color: #4A3F6C;
+    --accent-gold: #FFD700;
+    --accent-magenta: #FF00FF;
+    --accent-cyan: #00FFFF;
+}
+
+/* --- LAYOUT 100% HAUTEUR --- */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--bg-dark-primary);
+    overflow: hidden;
+    position: relative;
+    z-index: 0;
+}
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- FOND D'ÉTOILES SCINTILLANTES --- */
+.stars-background {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    overflow: hidden; z-index: -1;
+    background: radial-gradient(ellipse at center, #1e1533 0%, #0F0C1D 100%);
+}
+.star-layer {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    animation: twinkle 5s infinite;
+}
+#stars1 {
+    width: 1px; height: 1px; background: transparent;
+    box-shadow: 200px 50px #FFF, 400px 100px #FFF, 150px 200px #FFF, 300px 300px #FFF, 500px 400px #FFF, 100px 600px #FFF, 700px 200px #FFF, 900px 500px #FFF, 250px 750px #FFF, 600px 800px #FFF, 850px 150px #FFF, 120px 450px #FFF, 450px 700px #FFF, 750px 50px #FFF, 950px 900px #FFF, 50px 350px #FFF, 350px 950px #FFF, 650px 100px #FFF, 800px 600px #FFF, 100px 800px #FFF;
+    animation-duration: 5s;
+}
+#stars2 {
+    width: 2px; height: 2px; background: transparent;
+    box-shadow: 100px 100px #FFF, 250px 500px #FFF, 500px 150px #FFF, 750px 700px #FFF, 900px 200px #FFF, 300px 50px #FFF, 600px 300px #FFF, 800px 800px #FFF, 150px 950px #FFF, 400px 250px #FFF, 700px 900px #FFF, 50px 150px #FFF, 950px 350px #FFF, 200px 700px #FFF, 450px 850px #FFF;
+    animation-duration: 7s;
+}
+#stars3 {
+    width: 1px; height: 1px; background: transparent;
+    box-shadow: 50px 800px #FFF, 200px 200px #FFF, 400px 600px #FFF, 600px 100px #FFF, 800px 500px #FFF, 100px 300px #FFF, 300px 900px #FFF, 500px 50px #FFF, 700px 400px #FFF, 900px 750px #FFF, 150px 500px #FFF, 350px 150px #FFF, 550px 850px #FFF, 750px 250px #FFF, 950px 650px #FFF;
+    animation-duration: 10s;
+}
+@keyframes twinkle {
+    0%, 100% { opacity: 0.2; box-shadow: 0 0 5px 0px rgba(255,255,255,0.1); }
+    50% { opacity: 1; box-shadow: 0 0 10px 3px rgba(255,255,255,0.7); }
+}
+
+/* --- Contenu du site --- */
+.container {
+    width: 90%;
+    max-width: 1600px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta), var(--accent-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+}
+
+/* --- EN-TÊTE DU SITE --- */
+.site-header {
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px 0;
+    background-color: var(--bg-dark-primary);
+    position: relative;
+    z-index: 2;
+    text-align: center; /* <<< CENTRAGE AJOUTÉ */
+}
+.site-header h1 { margin: 0; font-size: 2.5em; font-weight: 800; }
+.site-header p { margin: 0; font-size: 1.1em; color: var(--text-secondary); }
+
+/* --- LAYOUT 2 COLONNES --- */
+.main-content {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 40px;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    height: 100%;
+    overflow: hidden;
+    padding: 20px 0;
+    box-sizing: border-box;
+}
+.info-panel {
+    flex: 1;
+    min-width: 300px;
+    line-height: 1.7;
+    background: var(--bg-dark-secondary);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    text-align: center; /* <<< CENTRAGE AJOUTÉ */
+}
+.info-panel h2 {
+    color: var(--accent-gold);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    margin-top: 0;
+    font-size: 1.8em;
+}
+.info-panel h3 {
+    color: var(--accent-magenta);
+    margin-top: 30px;
+    font-size: 1.2em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+/* On garde les listes alignées à gauche pour la lisibilité */
+.info-panel ul {
+    list-style-type: '▸ ';
+    padding-left: 20px;
+    text-align: left; /* <<< ALIGNEMENT CORRIGÉ */
+    display: inline-block; /* Permet de centrer le bloc de liste */
+    margin: 0 auto;
+}
+
+/* --- CADRE DE L'APPLICATION 3D --- */
+.app-wrapper {
+    flex: 2;
+    min-width: 600px;
+    position: relative;
+    background: #000;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 0 30px 5px rgba(44, 33, 67, 0.5);
+    overflow: hidden;
+    z-index: 2;
+    height: 100%;
+}
+
+/* --- CANVAS 3D (Fond de l'app) --- */
+#renderCanvas {
+    width: 100%; height: 100%;
+    position: absolute; top: 0; left: 0;
+    z-index: 1; touch-action: none; outline: none;
+}
+
+/* --- FILTRES --- */
+#filters {
+    display: flex; flex-wrap: wrap; position: absolute;
+    top: 20px; left: 50%; transform: translateX(-50%); width: 95%;
+    background-color: var(--bg-glass); backdrop-filter: blur(10px);
+    padding: 15px; border-radius: 10px; border: 1px solid var(--border-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); z-index: 10;
+    gap: 10px; box-sizing: border-box;
+}
+#filters button, #filters select, #filters input {
+    padding: 12px 15px; border: 1px solid var(--border-color);
+    border-radius: 6px; background-color: var(--bg-dark-secondary);
+    color: var(--text-primary); font-size: 14px; cursor: pointer;
+    flex-grow: 1; transition: all 0.2s ease; outline: none;
+}
+#filters button:hover, #filters select:hover {
+    color: #000; border-color: var(--accent-gold);
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-magenta));
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+#filters input:focus {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+#allStarsNumberDiv {
+    display: flex; gap: 10px; flex-grow: 2; flex-basis: 400px;
+}
+#numberInput { width: 140px; flex-grow: 0; }
+
+/* --- POPUP 3D --- */
+#starPopup {
+    display: none; position: absolute; padding: 25px;
+    background: var(--bg-glass); backdrop-filter: blur(10px);
+    border: 1px solid var(--accent-gold); border-radius: 10px;
+    z-index: 101; transform: translate(-50%, -50%);
+    min-width: 250px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+    line-height: 1.8; font-size: 15px;
+}
+#closePopup {
+    position: absolute; top: 10px; right: 10px; width: 28px; height: 28px;
+    border: none; border-radius: 50%; cursor: pointer;
+    background-color: var(--bg-dark-secondary); color: var(--text-primary);
+    font-size: 16px; font-weight: bold; line-height: 28px;
+    text-align: center; transition: background-color 0.2s ease, color 0.2s ease;
+}
+#closePopup:hover { background-color: var(--accent-magenta); color: #fff; }
+
+/* --- BOUTON ET MODE PLEIN ÉCRAN --- */
+#fullscreen-toggle-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    background-color: var(--bg-glass);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.2s ease;
+}
+#fullscreen-toggle-btn svg {
+    width: 100%;
+    height: 100%;
+    fill: var(--text-secondary);
+    transition: fill 0.2s ease;
+}
+#fullscreen-toggle-btn:hover {
+    border-color: var(--accent-cyan);
+    background-color: rgba(0, 255, 255, 0.1);
+}
+#fullscreen-toggle-btn:hover svg {
+    fill: var(--accent-cyan);
+}
+#fullscreen-toggle-btn svg.close {
+    display: none;
+}
+body.fullscreen-active .site-header,
+body.fullscreen-active .page-container:not(#page-solar-system) .main-content,
+body.fullscreen-active .main-nav {
+    display: none;
+}
+body.fullscreen-active #page-skymap .app-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000;
+    border-radius: 0;
+    box-shadow: none;
+}
+body.fullscreen-active #fullscreen-toggle-btn svg {
+    display: none;
+}
+body.fullscreen-active #fullscreen-toggle-btn svg.close {
+    display: block;
+}
+
+.center {
+text-align: center;
+    display: flex
+;
+    padding: 0 20px;
+}
+
+/* --- NOUVEAU : MINI MENU --- */
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Pour les petits écrans */
+}
+.header-content {
+    text-align: left; /* Assure que le titre reste à gauche */
+}
+.main-nav {
+    display: flex;
+    gap: 10px;
+    margin-left: auto; /* Pousse le menu à droite */
+}
+.nav-link {
+    padding: 12px 20px;
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: transparent;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.nav-link:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-dark-secondary);
+}
+/* Style pour l'onglet actif */
+.nav-link.active {
+    color: var(--accent-gold);
+    border-bottom-color: var(--accent-gold);
+    background-color: var(--bg-dark-secondary);
+}
+
+/* --- NOUVEAU : CONTENEURS DE PAGE --- */
+.page-container {
+    flex: 1; /* Prend tout l'espace restant */
+    height: 100%;
+    overflow: hidden; /* Empêche le débordement */
+}
+
+/* --- NOUVEAU : PAGE IFRAME --- */
+#page-solar-system {
+    /* Garde le même padding que .main-content */
+    padding: 20px 0;
+    box-sizing: border-box;
+    /* Assure que le .container est appliqué à l'intérieur */
+}
+#solar-iframe {
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background-color: #000; /* Fond noir pendant le chargement */
+    /* Met l'iframe dans un container */
+    max-width: 1600px;
+    margin: 0 auto;
+    display: block;
+    width: 90%; /* Correspond au .container */
+}
+
+/* --- PAGE SYSTÈME SOLAIRE --- */
+#page-solar-system {
+    justify-content: center;
+    align-items: center;
+}
+
+#solar-iframe {
+    width: 90%;
+    height: 80vh;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background-color: #000;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skymap - Exploration 3D</title>
+    <script src="https://cdn.babylonjs.com/babylon.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="stars-background">
+    <div class="star-layer" id="stars1"></div>
+    <div class="star-layer" id="stars2"></div>
+    <div class="star-layer" id="stars3"></div>
+</div>
+
+<header class="site-header">
+    <div class="container">
+        <div class="header-content">
+            <h1><span class="gradient-text">Skymap</span></h1>
+            <p>Un explorateur galactique 3D interactif</p>
+        </div>
+
+        <nav class="main-nav">
+            <button id="nav-skymap" class="nav-link active">Explorateur 3D</button>
+            <button id="nav-solar" class="nav-link">Voir le système solaire</button>
+        </nav>
+    </div>
+</header>
+
+<!-- Page 1 : SkyMap -->
+<div id="page-skymap" class="page-container center">
+    <div class="container main-content">
+
+        <section class="info-panel">
+            <h2>Bienvenue</h2>
+            <p>Plongez dans une simulation 3D de notre voisinage galactique.</p>
+
+            <h3>Contrôles</h3>
+            <p>Utilisez votre souris pour vous déplacer et orienter la caméra.</p>
+
+            <h3>Exploration</h3>
+            <p>Utilisez les filtres pour isoler les étoiles par température, distance ou constellation.</p>
+        </section>
+
+        <section class="app-wrapper">
+            <canvas id="renderCanvas"></canvas>
+
+            <div id="filters">
+                <div id="allStarsNumberDiv">
+                    <button id="hottest">Les étoiles les plus chaudes</button>
+                    <button id="coldest">Les étoiles les plus froides</button>
+                    <button id="closest">Les étoiles les plus proches</button>
+                    <input type="number" id="numberInput" placeholder="Nombre d'étoiles" min="1" max="1000" value="50">
+                </div>
+
+                <select id="planetsDropdown">
+                    <option value="all">Toutes les planètes</option>
+                    <option value="Mars">Mars</option>
+                    <option value="Jupiter">Jupiter</option>
+                    <option value="Saturne">Saturne</option>
+                    <option value="Uranus">Uranus</option>
+                    <option value="Neptune">Neptune</option>
+                    <option value="Vénus">Vénus</option>
+                </select>
+
+                <select id="constellationsDropdown">
+                    <!-- J'ai copié la liste complète de ton fichier -->
+                    <option value="all">Toutes les constellations</option>
+                    <option value="And">Andromède</option>
+                    <option value="Ant">Antlia</option>
+                    <option value="Aps">Apus</option>
+                    <option value="Aqr">Aquarius</option>
+                    <option value="Aql">Aquila</option>
+                    <option value="Ara">Ara</option>
+                    <option value="Ari">Aries</option>
+                    <option value="Aur">Auriga</option>
+                    <option value="Boo">Boötes</option>
+                    <option value="Cae">Caelum</option>
+                    <option value="Cam">Camelopardalis</option>
+                    <option value="Cnc">Cancer</option>
+                    <option value="CVn">Canes Venatici</option>
+                    <option value="CMa">Canis Major</option>
+                    <option value="CMi">Canis Minor</option>
+                    <option value="Cap">Capricornus</option>
+                    <option value="Car">Carina</option>
+                    <option value="Cas">Cassiopeia</option>
+                    <option value="Cen">Centaurus</option>
+                    <option value="Cep">Cepheus</option>
+                    <option value="Cet">Cetus</option>
+                    <option value="Cha">Chamaeleon</option>
+                    <option value="Cir">Circinus</option>
+                    <option value="Col">Columba</option>
+                    <option value="Com">Coma Berenices</option>
+                    <option value="CrA">Corona Australis</option>
+                    <option value="CrB">Corona Borealis</option>
+                    <option value="Crv">Corvus</option>
+                    <option value="Crt">Crater</option>
+                    <option value="Cru">Crux</option>
+                    <option value="Cyg">Cygnus</option>
+                    <option value="Del">Delphinus</option>
+                    <option value="Dor">Dorado</option>
+                    <option value="Dra">Draco</option>
+                    <option value="Equ">Equuleus</option>
+                    <option value="Eri">Eridanus</option>
+                    <option value="For">Fornax</option>
+                    <option value="Gem">Gemini</option>
+                    <option value="Gru">Grus</option>
+                    <option value="Her">Hercules</option>
+                    <option value="Hor">Horologium</option>
+                    <option value="Hya">Hydra</option>
+                    <option value="Hyi">Hydrus</option>
+                    <option value="Ind">Indus</option>
+                    <option value="Lac">Lacerta</option>
+                    <option value="Leo">Leo</option>
+                    <option value="LMi">Leo Minor</option>
+                    <option value="Lep">Lepus</option>
+                    <option value="Lib">Libra</option>
+                    <option value="Lup">Lupus</option>
+                    <option value="Lyn">Lynx</option>
+                    <option value="Lyr">Lyra</option>
+                    <option value="Men">Mensa</option>
+                    <option value="Mic">Microscopium</option>
+                    <option value="Mon">Monoceros</option>
+                    <option value="Mus">Musca</option>
+                    <option value="Nor">Norma</option>
+                    <option value="Oct">Octans</option>
+                    <option value="Oph">Ophiuchus</option>
+                    <option value="Ori">Orion</option>
+                    <option value="Pav">Pavo</option>
+                    <option value="Peg">Pegasus</option>
+                    <option value="Per">Perseus</option>
+                    <option value="Phe">Phoenix</option>
+                    <option value="Pic">Pictor</option>
+                    <option value="Psc">Pisces</option>
+                    <option value="PsA">Piscis Austrinus</option>
+                    <option value="Pup">Puppis</option>
+                    <option value="Pyx">Pyxis</option>
+                    <option value="Ret">Reticulum</option>
+                    <option value="Sge">Sagitta</option>
+                    <option value="Sgr">Sagittarius</option>
+                    <option value="Sco">Scorpius</option>
+                    <option value="Scl">Sculptor</option>
+                    <option value="Sct">Scutum</option>
+                    <option value="Ser">Serpens</option>
+                    <option value="Sex">Sextans</option>
+                    <option value="Tau">Taurus</option>
+                    <option value="Tel">Telescopium</option>
+                    <option value="Tri">Triangulum</option>
+                    <option value="TrA">Triangulum Australe</option>
+                    <option value="Tuc">Tucana</option>
+                    <option value="UMa">Ursa Major</option>
+                    <option value="UMi">Ursa Minor</option>
+                    <option value="Vel">Vela</option>
+                    <option value="Vir">Virgo</option>
+                    <option value="Vol">Volans</option>
+                    <option value="Vul">Vulpecula</option>
+                    <select>
+
+                <button id="showStars">Afficher tout</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="starPopup">
+        <button id="closePopup">×</button>
+    </div>
+</div>
+
+<!-- Page 2 : Système solaire -->
+<div id="page-solar-system" class="page-container" style="display: none;">
+    <iframe id="solar-iframe" src="https://jorancaunegre.fr/solarSystem" title="Système Solaire 3D"></iframe>
+</div>
+
+<script type="module" src="app.js"></script>
+
+<!-- Script de basculement -->
+<script>
+    const btnSkyMap = document.getElementById('nav-skymap');
+    const btnSolar = document.getElementById('nav-solar');
+    const pageSkyMap = document.getElementById('page-skymap');
+    const pageSolar = document.getElementById('page-solar-system');
+
+    btnSkyMap.addEventListener('click', () => {
+      pageSkyMap.style.display = 'flex';
+      pageSolar.style.display = 'none';
+      btnSkyMap.classList.add('active');
+      btnSolar.classList.remove('active');
+    });
+
+    btnSolar.addEventListener('click', () => {
+      pageSkyMap.style.display = 'none';
+      pageSolar.style.display = 'flex';
+      btnSolar.classList.add('active');
+      btnSkyMap.classList.remove('active');
+    });
+</script>
+
+</body>
+</html>
